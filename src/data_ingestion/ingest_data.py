@@ -2,6 +2,8 @@ import pandas as pd
 import os
 import numpy as np
 
+from .data_sources.arpa_puglia import get_air_quality_data
+
 def run_data_ingestion():
     """
     Funzione principale per la raccolta e l'ingestione dei dati.
@@ -37,19 +39,24 @@ def run_data_ingestion():
         # 🔍 DEBUG: Stampiamo le colonne dopo la modifica
         print("✅ DEBUG: Colonne finali nel dataset dopo la modifica:", weather_data.columns)
 
-        # 🔍 Controlliamo se le colonne degli inquinanti contengono dati
+        # 🔍 Recuperiamo i dati sugli inquinanti da ARPA Puglia
         inquinanti = ['PM2.5', 'PM10', 'CO', 'SO2', 'NO2', 'O3']
-        for col in inquinanti:
-            if col in weather_data.columns:
-                print(f"🔍 DEBUG: {col} - Valori non NaN: {weather_data[col].notna().sum()}")
-            else:
-                print(f"⚠️ ATTENZIONE: La colonna {col} NON esiste nel dataset originale!")
 
-        # Se le colonne degli inquinanti non esistono, creiamo valori fittizi
+        start_ts = weather_data['timestamp'].min()
+        end_ts = weather_data['timestamp'].max()
+        print(f"> Richiesta dati ARPA Puglia per il periodo {start_ts} - {end_ts} ...")
+        arpa_df = get_air_quality_data("Bari", start_ts, end_ts)
+
+        if not arpa_df.empty:
+            print("✅ Dati ARPA Puglia scaricati con successo")
+            weather_data = weather_data.merge(arpa_df, on='timestamp', how='left')
+        else:
+            print("⚠️ Nessun dato ARPA Puglia disponibile. Le colonne degli inquinanti saranno lasciate vuote.")
+
+        # Garantiamo la presenza delle colonne degli inquinanti
         for col in inquinanti:
-            if col not in weather_data.columns or weather_data[col].isna().sum() == len(weather_data):
-                print(f"⚠️ ATTENZIONE: Aggiunta colonna {col} con valori fittizi.")
-                weather_data[col] = np.random.uniform(low=10, high=100, size=len(weather_data))
+            if col not in weather_data.columns:
+                weather_data[col] = np.nan
 
         # Creiamo la cartella se non esiste
         raw_data_path = os.path.join(os.getcwd(), 'dataset', 'raw', 'weather_ingested.csv')

@@ -2,7 +2,7 @@
 
 ## Requisiti
 - **Python 3.8 o superiore**
-- Librerie specificate in `requirements.txt`
+- Librerie specificate in `requirements.txt` (inclusa `requests` per interrogare gli endpoint pubblici di ARPA Puglia)
 
 ## Passaggi per l'installazione
 
@@ -27,5 +27,7 @@ python -m venv venv
 
 4. **Installa le dipendenze:**
 
-pip install -r requirments.txt
+```bash
+pip install -r requirements.txt
+```
 
