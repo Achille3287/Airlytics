@@ -16,3 +16,6 @@ owlready2>=0.38
 
 # Libreria per il monitoraggio dei file
 watchdog>=2.1.6
+
+# Libreria per effettuare richieste HTTP verso gli endpoint di ARPA Puglia
+requests>=2.31.0
