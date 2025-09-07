@@ -8,6 +8,9 @@
     <owl:Class rdf:ID="DatiMeteorologici"/>
     <owl:Class rdf:ID="Sensore"/>
     <owl:Class rdf:ID="StazioneDiMonitoraggio"/>
+    <owl:Class rdf:ID="Regione"/>
+    <owl:Class rdf:ID="LimiteRegionale"/>
+    <owl:Class rdf:ID="CategoriaAllerta"/>
 
     <!-- Definizione delle Relazioni -->
     <owl:ObjectProperty rdf:ID="misuratoDa">
@@ -20,6 +23,26 @@
         <rdfs:range rdf:resource="#StazioneDiMonitoraggio"/>
     </owl:ObjectProperty>
 
+    <owl:ObjectProperty rdf:ID="haLimiteRegionale">
+        <rdfs:domain rdf:resource="#Regione"/>
+        <rdfs:range rdf:resource="#LimiteRegionale"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:ID="limitePer">
+        <rdfs:domain rdf:resource="#LimiteRegionale"/>
+        <rdfs:range rdf:resource="#Inquinante"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:ID="haCategoriaAllerta">
+        <rdfs:domain rdf:resource="#Regione"/>
+        <rdfs:range rdf:resource="#CategoriaAllerta"/>
+    </owl:ObjectProperty>
+
+    <owl:DatatypeProperty rdf:ID="valoreLimite">
+        <rdfs:domain rdf:resource="#LimiteRegionale"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#float"/>
+    </owl:DatatypeProperty>
+
     <!-- Esempio di Istanze -->
     <air:Inquinante rdf:ID="PM2.5"/>
     <air:Inquinante rdf:ID="PM10"/>
@@ -29,4 +52,15 @@
     <air:DatiMeteorologici rdf:ID="Temperatura"/>
     <air:DatiMeteorologici rdf:ID="Umidità"/>
     <air:DatiMeteorologici rdf:ID="VelocitàDelVento"/>
+
+    <air:CategoriaAllerta rdf:ID="AllertaRossa"/>
+    <air:Regione rdf:ID="Puglia">
+        <air:haCategoriaAllerta rdf:resource="#AllertaRossa"/>
+        <air:haLimiteRegionale rdf:resource="#LimitePM10Puglia"/>
+    </air:Regione>
+
+    <air:LimiteRegionale rdf:ID="LimitePM10Puglia">
+        <air:limitePer rdf:resource="#PM10"/>
+        <air:valoreLimite rdf:datatype="http://www.w3.org/2001/XMLSchema#float">50.0</air:valoreLimite>
+    </air:LimiteRegionale>
 </rdf:RDF>
