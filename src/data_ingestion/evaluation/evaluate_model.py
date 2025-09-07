@@ -1,13 +1,12 @@
-import pandas as pd
 import os
-from sklearn.metrics import mean_absolute_error, mean_squared_error
+from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 import matplotlib.pyplot as plt
 import numpy as np
 
 def evaluate_model(true_values, predicted_values, output_dir='evaluation_reports'):
     """
     Valuta il modello confrontando i valori reali con i valori predetti.
-    Calcola MAE, MSE, RMSE e genera un grafico Predizione vs. Valore Reale.
+    Calcola MAE, MSE, RMSE, R² e genera un grafico Predizione vs. Valore Reale.
 
     Args:
         true_values (array-like): Valori reali.
@@ -15,7 +14,7 @@ def evaluate_model(true_values, predicted_values, output_dir='evaluation_reports
         output_dir (str): Directory dove salvare il report e i grafici.
 
     Returns:
-        dict: Dizionario con i risultati di MAE, MSE, RMSE.
+        dict: Dizionario con i risultati di MAE, MSE, RMSE, R2.
     """
     try:
         os.makedirs(output_dir, exist_ok=True)
@@ -24,23 +23,26 @@ def evaluate_model(true_values, predicted_values, output_dir='evaluation_reports
         mae = mean_absolute_error(true_values, predicted_values)
         mse = mean_squared_error(true_values, predicted_values)
         rmse = np.sqrt(mse)
+        r2 = r2_score(true_values, predicted_values)
 
         # Report di valutazione
         report = {
             'MAE': mae,
             'MSE': mse,
-            'RMSE': rmse
+            'RMSE': rmse,
+            'R2': r2
         }
 
-        print(f'> Risultati della valutazione: MAE={mae:.4f}, MSE={mse:.4f}, RMSE={rmse:.4f}')
+        print(f'> Risultati della valutazione: MAE={mae:.4f}, MSE={mse:.4f}, RMSE={rmse:.4f}, R2={r2:.4f}')
 
         # Salvataggio del report
         report_path = os.path.join(output_dir, 'evaluation_report.txt')
         with open(report_path, 'w') as f:
-            f.write('--- Report di Valutazione del Modello ---\\n')
-            f.write(f'MAE: {mae:.4f}\\n')
-            f.write(f'MSE: {mse:.4f}\\n')
-            f.write(f'RMSE: {rmse:.4f}\\n')
+            f.write('--- Report di Valutazione del Modello ---\n')
+            f.write(f'MAE: {mae:.4f}\n')
+            f.write(f'MSE: {mse:.4f}\n')
+            f.write(f'RMSE: {rmse:.4f}\n')
+            f.write(f'R2: {r2:.4f}\n')
 
         print(f'> Report salvato con successo in: {report_path}')
 

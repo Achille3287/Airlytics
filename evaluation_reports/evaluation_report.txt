@@ -1,1 +1,5 @@
---- Report di Valutazione del Modello ---\nMAE: 0.2512\nMSE: 0.0845\nRMSE: 0.2906\n
+--- Report di Valutazione del Modello ---
+MAE: 17.5996
+MSE: 490.9908
+RMSE: 22.1583
+R2: -0.1286
