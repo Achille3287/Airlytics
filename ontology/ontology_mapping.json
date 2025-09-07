@@ -63,5 +63,30 @@
         "concept": "Sensore",
         "type": "Sensor",
         "description": "A sensor used to measure the temperature of the environment."
+    },
+    "puglia": {
+        "concept": "Regione",
+        "type": "AdministrativeRegion",
+        "description": "Regione Puglia in southern Italy."
+    },
+    "limite_pm10_puglia": {
+        "concept": "LimiteRegionale",
+        "type": "Limit",
+        "description": "Legal PM10 limit for the Puglia region."
+    },
+    "allerta_rossa": {
+        "concept": "CategoriaAllerta",
+        "type": "Alert",
+        "description": "Highest alert level for air quality."
+    },
+    "stazione_bari": {
+        "concept": "StazioneDiMonitoraggio",
+        "type": "Location",
+        "description": "Monitoring station located in Bari, Puglia."
+    },
+    "sensore_pm10_bari": {
+        "concept": "Sensore",
+        "type": "Sensor",
+        "description": "PM10 sensor installed at the Bari station."
     }
 }

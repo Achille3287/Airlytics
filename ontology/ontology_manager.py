@@ -43,3 +43,48 @@ class OntologyManager:
         """
         results = self.ontology.sparql(query)
         return results
+
+    def municipalities_exceeding_limit(self, pollutant):
+        """
+        Genera un report dei comuni che superano il limite per un dato inquinante.
+
+        Args:
+            pollutant (str): Nome dell'inquinante, ad esempio "PM10".
+
+        Returns:
+            list: Elenco dei comuni che superano il limite previsto.
+        """
+        query = f"""
+        PREFIX air: <http://www.example.com/air_quality#>
+        SELECT ?comune WHERE {{
+            ?misurazione air:riguarda air:{pollutant} ;
+                         air:valore ?valore ;
+                         air:effettuataIn ?stazione .
+            ?stazione air:localizzataIn ?comune .
+            ?regione air:haLimiteRegionale ?limite .
+            ?limite air:limitePer air:{pollutant} ;
+                    air:valoreLimite ?limiteValore .
+            FILTER(?valore > ?limiteValore)
+        }}
+        """
+        return self.query_sparql(query)
+
+    def regional_limits(self, region):
+        """
+        Restituisce i limiti di legge definiti per una regione.
+
+        Args:
+            region (str): Nome della regione, ad esempio "Puglia".
+
+        Returns:
+            list: Coppie inquinante/valore del limite.
+        """
+        query = f"""
+        PREFIX air: <http://www.example.com/air_quality#>
+        SELECT ?inquinante ?valore WHERE {{
+            air:{region} air:haLimiteRegionale ?limite .
+            ?limite air:limitePer ?inquinante ;
+                    air:valoreLimite ?valore .
+        }}
+        """
+        return self.query_sparql(query)
